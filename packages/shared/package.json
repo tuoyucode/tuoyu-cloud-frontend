@@ -36,9 +36,11 @@
     "@vben/request": "workspace:*",
     "@vben/stores": "workspace:*",
     "@vben/types": "workspace:*",
-    "@vben/utils": "workspace:*"
+    "@vben/utils": "workspace:*",
+    "qrcode": "catalog:"
   },
   "devDependencies": {
+    "@types/qrcode": "catalog:",
     "pinia": "catalog:"
   }
 }

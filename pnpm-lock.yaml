@@ -1687,7 +1687,13 @@ importers:
       '@vben/utils':
         specifier: workspace:*
         version: link:../utils
+      qrcode:
+        specifier: 'catalog:'
+        version: 1.5.4
     devDependencies:
+      '@types/qrcode':
+        specifier: 'catalog:'
+        version: 1.5.6
       pinia:
         specifier: ^4.0.2
         version: 4.0.3(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.41(typescript@6.0.3))
