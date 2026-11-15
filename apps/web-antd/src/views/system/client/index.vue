@@ -16,7 +16,10 @@ import {
 } from '@tuoyu/shared/api/system/client';
 import { DictType } from '@tuoyu/shared/api/system/dict';
 import { toPageQuery } from '@tuoyu/shared/utils/page-query';
-import { hasPermission } from '@tuoyu/shared/utils/permission';
+import {
+  hasPermission,
+  hasSuperAdminPermission,
+} from '@tuoyu/shared/utils/permission';
 import { Button, message, Modal, Popconfirm, Switch } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
@@ -144,14 +147,14 @@ async function onExport() {
       <template #toolbar-actions>
         <div class="flex gap-2">
           <Button
-            v-if="hasPermission('system:client:add')"
+            v-if="hasSuperAdminPermission('system:client:add')"
             type="primary"
             @click="onCreate"
           >
             {{ $t('system.client.create') }}
           </Button>
           <Button
-            v-if="hasPermission('system:client:remove')"
+            v-if="hasSuperAdminPermission('system:client:remove')"
             :disabled="selectedCount === 0"
             danger
             @click="onBatchDelete"
@@ -181,7 +184,7 @@ async function onExport() {
       <template #status="{ row }">
         <Switch
           :checked="row.status === STATUS_NORMAL"
-          :disabled="!hasPermission('system:client:edit')"
+          :disabled="!hasSuperAdminPermission('system:client:edit')"
           :loading="switching.has(row.id)"
           @change="(checked) => onStatusChange(row, checked as boolean)"
         />
@@ -189,7 +192,7 @@ async function onExport() {
 
       <template #actions="{ row }">
         <Button
-          v-if="hasPermission('system:client:edit')"
+          v-if="hasSuperAdminPermission('system:client:edit')"
           size="small"
           type="link"
           @click="onEdit(row)"
@@ -197,7 +200,7 @@ async function onExport() {
           {{ $t('common.edit') }}
         </Button>
         <Popconfirm
-          v-if="hasPermission('system:client:remove')"
+          v-if="hasSuperAdminPermission('system:client:remove')"
           :ok-button-props="{ danger: true }"
           :ok-text="$t('system.client.delete')"
           :title="$t('system.client.confirmDelete', { name: row.clientKey })"

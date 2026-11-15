@@ -15,7 +15,10 @@ import {
   removeConfig,
 } from '@tuoyu/shared/api/system/config';
 import { toPageQuery } from '@tuoyu/shared/utils/page-query';
-import { hasPermission } from '@tuoyu/shared/utils/permission';
+import {
+  hasPermission,
+  hasSuperAdminPermission,
+} from '@tuoyu/shared/utils/permission';
 import {
   ElButton,
   ElMessage,
@@ -158,14 +161,14 @@ async function onRefreshCache() {
       <template #toolbar-actions>
         <div class="flex flex-wrap gap-2">
           <ElButton
-            v-if="hasPermission('system:config:add')"
+            v-if="hasSuperAdminPermission('system:config:add')"
             type="primary"
             @click="onCreate"
           >
             {{ $t('system.config.create') }}
           </ElButton>
           <ElButton
-            v-if="hasPermission('system:config:remove')"
+            v-if="hasSuperAdminPermission('system:config:remove')"
             :disabled="selectedCount === 0"
             plain
             type="danger"
@@ -180,7 +183,7 @@ async function onRefreshCache() {
             {{ $t('crud.export') }}
           </ElButton>
           <ElTooltip
-            v-if="hasPermission('system:config:remove')"
+            v-if="hasSuperAdminPermission('system:config:remove')"
             :content="$t('system.config.refreshCacheHelp')"
           >
             <ElButton :loading="refreshing" @click="onRefreshCache">
@@ -192,7 +195,7 @@ async function onRefreshCache() {
 
       <template #actions="{ row }">
         <ElButton
-          v-if="hasPermission('system:config:edit')"
+          v-if="hasSuperAdminPermission('system:config:edit')"
           link
           size="small"
           type="primary"
@@ -200,7 +203,7 @@ async function onRefreshCache() {
         >
           {{ $t('common.edit') }}
         </ElButton>
-        <template v-if="hasPermission('system:config:remove')">
+        <template v-if="hasSuperAdminPermission('system:config:remove')">
           <ElTooltip
             v-if="row.configType === BUILT_IN"
             :content="$t('system.config.builtInCannotDelete')"

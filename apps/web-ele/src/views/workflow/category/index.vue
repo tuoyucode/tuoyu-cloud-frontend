@@ -11,7 +11,10 @@ import {
   listCategory,
   removeCategory,
 } from '@tuoyu/shared/api/workflow/category';
-import { hasPermission } from '@tuoyu/shared/utils/permission';
+import {
+  hasPermission,
+  hasSuperAdminPermission,
+} from '@tuoyu/shared/utils/permission';
 import { ElButton, ElMessage } from 'element-plus';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
@@ -131,7 +134,7 @@ async function onExport() {
       <template #toolbar-actions>
         <div class="flex flex-wrap gap-2">
           <ElButton
-            v-if="hasPermission('workflow:category:add')"
+            v-if="hasSuperAdminPermission('workflow:category:add')"
             type="primary"
             @click="onCreate()"
           >
@@ -154,7 +157,7 @@ async function onExport() {
 
       <template #actions="{ row }">
         <ElButton
-          v-if="hasPermission('workflow:category:add')"
+          v-if="hasSuperAdminPermission('workflow:category:add')"
           link
           size="small"
           type="primary"
@@ -163,7 +166,7 @@ async function onExport() {
           {{ $t('crud.addChild') }}
         </ElButton>
         <ElButton
-          v-if="hasPermission('workflow:category:edit')"
+          v-if="hasSuperAdminPermission('workflow:category:edit')"
           link
           size="small"
           type="primary"
@@ -172,7 +175,7 @@ async function onExport() {
           {{ $t('common.edit') }}
         </ElButton>
         <ActionConfirm
-          v-if="hasPermission('workflow:category:remove')"
+          v-if="hasSuperAdminPermission('workflow:category:remove')"
           :confirm-text="$t('workflow.category.delete')"
           :description="$t('workflow.category.deleteHelp')"
           :title="$t('crud.confirmDelete', { name: row.categoryName })"

@@ -9,7 +9,7 @@ import { Page, useVbenDrawer } from '@vben/common-ui';
 
 import { listSpel, removeSpel } from '@tuoyu/shared/api/workflow/spel';
 import { toPageQuery } from '@tuoyu/shared/utils/page-query';
-import { hasPermission } from '@tuoyu/shared/utils/permission';
+import { hasSuperAdminPermission } from '@tuoyu/shared/utils/permission';
 import { Button, message, Modal, Popconfirm } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
@@ -106,14 +106,14 @@ function onBatchDelete() {
       <template #toolbar-actions>
         <div class="flex gap-2">
           <Button
-            v-if="hasPermission('workflow:spel:add')"
+            v-if="hasSuperAdminPermission('workflow:spel:add')"
             type="primary"
             @click="onCreate"
           >
             {{ $t('workflow.spel.create') }}
           </Button>
           <Button
-            v-if="hasPermission('workflow:spel:remove')"
+            v-if="hasSuperAdminPermission('workflow:spel:remove')"
             :disabled="selectedCount === 0"
             danger
             @click="onBatchDelete"
@@ -129,7 +129,7 @@ function onBatchDelete() {
 
       <template #actions="{ row }">
         <Button
-          v-if="hasPermission('workflow:spel:edit')"
+          v-if="hasSuperAdminPermission('workflow:spel:edit')"
           size="small"
           type="link"
           @click="onEdit(row)"
@@ -137,7 +137,7 @@ function onBatchDelete() {
           {{ $t('common.edit') }}
         </Button>
         <Popconfirm
-          v-if="hasPermission('workflow:spel:remove')"
+          v-if="hasSuperAdminPermission('workflow:spel:remove')"
           :ok-button-props="{ danger: true }"
           :ok-text="$t('workflow.spel.delete')"
           :title="

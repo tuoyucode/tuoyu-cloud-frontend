@@ -15,7 +15,10 @@ import {
   removeConfig,
 } from '@tuoyu/shared/api/system/config';
 import { toPageQuery } from '@tuoyu/shared/utils/page-query';
-import { hasPermission } from '@tuoyu/shared/utils/permission';
+import {
+  hasPermission,
+  hasSuperAdminPermission,
+} from '@tuoyu/shared/utils/permission';
 import { Button, message, Modal, Popconfirm, Tooltip } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
@@ -144,14 +147,14 @@ async function onRefreshCache() {
       <template #toolbar-actions>
         <div class="flex flex-wrap gap-2">
           <Button
-            v-if="hasPermission('system:config:add')"
+            v-if="hasSuperAdminPermission('system:config:add')"
             type="primary"
             @click="onCreate"
           >
             {{ $t('system.config.create') }}
           </Button>
           <Button
-            v-if="hasPermission('system:config:remove')"
+            v-if="hasSuperAdminPermission('system:config:remove')"
             :disabled="selectedCount === 0"
             danger
             @click="onBatchDelete"
@@ -165,7 +168,7 @@ async function onRefreshCache() {
             {{ $t('crud.export') }}
           </Button>
           <Tooltip
-            v-if="hasPermission('system:config:remove')"
+            v-if="hasSuperAdminPermission('system:config:remove')"
             :title="$t('system.config.refreshCacheHelp')"
           >
             <Button :loading="refreshing" @click="onRefreshCache">
@@ -177,14 +180,14 @@ async function onRefreshCache() {
 
       <template #actions="{ row }">
         <Button
-          v-if="hasPermission('system:config:edit')"
+          v-if="hasSuperAdminPermission('system:config:edit')"
           size="small"
           type="link"
           @click="onEdit(row)"
         >
           {{ $t('common.edit') }}
         </Button>
-        <template v-if="hasPermission('system:config:remove')">
+        <template v-if="hasSuperAdminPermission('system:config:remove')">
           <Tooltip
             v-if="row.configType === BUILT_IN"
             :title="$t('system.config.builtInCannotDelete')"

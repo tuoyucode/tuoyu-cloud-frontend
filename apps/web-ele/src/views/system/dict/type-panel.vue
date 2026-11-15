@@ -15,7 +15,10 @@ import {
   removeDictType,
 } from '@tuoyu/shared/api/system/dict';
 import { toPageQuery } from '@tuoyu/shared/utils/page-query';
-import { hasPermission } from '@tuoyu/shared/utils/permission';
+import {
+  hasPermission,
+  hasSuperAdminPermission,
+} from '@tuoyu/shared/utils/permission';
 import {
   ElButton,
   ElMessage,
@@ -181,14 +184,14 @@ async function onRefreshCache() {
       <template #toolbar-actions>
         <div class="flex flex-wrap gap-2">
           <ElButton
-            v-if="hasPermission('system:dict:add')"
+            v-if="hasSuperAdminPermission('system:dict:add')"
             type="primary"
             @click="onCreate"
           >
             {{ $t('system.dict.createType') }}
           </ElButton>
           <ElButton
-            v-if="hasPermission('system:dict:remove')"
+            v-if="hasSuperAdminPermission('system:dict:remove')"
             :disabled="selectedCount === 0"
             plain
             type="danger"
@@ -203,7 +206,7 @@ async function onRefreshCache() {
             {{ $t('crud.export') }}
           </ElButton>
           <ElTooltip
-            v-if="hasPermission('system:dict:remove')"
+            v-if="hasSuperAdminPermission('system:dict:remove')"
             :content="$t('system.dict.refreshCacheHelp')"
           >
             <ElButton :loading="refreshing" @click="onRefreshCache">
@@ -215,7 +218,7 @@ async function onRefreshCache() {
 
       <template #actions="{ row }">
         <ElButton
-          v-if="hasPermission('system:dict:edit')"
+          v-if="hasSuperAdminPermission('system:dict:edit')"
           link
           size="small"
           type="primary"
@@ -224,7 +227,7 @@ async function onRefreshCache() {
           {{ $t('common.edit') }}
         </ElButton>
         <ElPopconfirm
-          v-if="hasPermission('system:dict:remove')"
+          v-if="hasSuperAdminPermission('system:dict:remove')"
           :cancel-button-text="$t('common.cancel')"
           :confirm-button-text="$t('system.dict.deleteType')"
           :title="$t('system.dict.confirmDeleteType', { name: row.dictName })"

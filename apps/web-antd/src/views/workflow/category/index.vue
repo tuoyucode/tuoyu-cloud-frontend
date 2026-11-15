@@ -11,7 +11,10 @@ import {
   listCategory,
   removeCategory,
 } from '@tuoyu/shared/api/workflow/category';
-import { hasPermission } from '@tuoyu/shared/utils/permission';
+import {
+  hasPermission,
+  hasSuperAdminPermission,
+} from '@tuoyu/shared/utils/permission';
 import { Button, message, Popconfirm } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
@@ -130,7 +133,7 @@ async function onExport() {
       <template #toolbar-actions>
         <div class="flex flex-wrap gap-2">
           <Button
-            v-if="hasPermission('workflow:category:add')"
+            v-if="hasSuperAdminPermission('workflow:category:add')"
             type="primary"
             @click="onCreate()"
           >
@@ -151,7 +154,7 @@ async function onExport() {
 
       <template #actions="{ row }">
         <Button
-          v-if="hasPermission('workflow:category:add')"
+          v-if="hasSuperAdminPermission('workflow:category:add')"
           size="small"
           type="link"
           @click="onCreate(row)"
@@ -159,7 +162,7 @@ async function onExport() {
           {{ $t('crud.addChild') }}
         </Button>
         <Button
-          v-if="hasPermission('workflow:category:edit')"
+          v-if="hasSuperAdminPermission('workflow:category:edit')"
           size="small"
           type="link"
           @click="onEdit(row)"
@@ -167,7 +170,7 @@ async function onExport() {
           {{ $t('common.edit') }}
         </Button>
         <Popconfirm
-          v-if="hasPermission('workflow:category:remove')"
+          v-if="hasSuperAdminPermission('workflow:category:remove')"
           :description="$t('workflow.category.deleteHelp')"
           :ok-button-props="{ danger: true }"
           :ok-text="$t('workflow.category.delete')"

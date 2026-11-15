@@ -14,7 +14,10 @@ import {
   removeDictData,
 } from '@tuoyu/shared/api/system/dict';
 import { toPageQuery } from '@tuoyu/shared/utils/page-query';
-import { hasPermission } from '@tuoyu/shared/utils/permission';
+import {
+  hasPermission,
+  hasSuperAdminPermission,
+} from '@tuoyu/shared/utils/permission';
 import {
   ElButton,
   ElMessage,
@@ -166,14 +169,14 @@ async function onExport() {
       <template #toolbar-actions>
         <div v-if="dictType" class="flex flex-wrap gap-2">
           <ElButton
-            v-if="hasPermission('system:dict:add')"
+            v-if="hasSuperAdminPermission('system:dict:add')"
             type="primary"
             @click="onCreate"
           >
             {{ $t('system.dict.createData') }}
           </ElButton>
           <ElButton
-            v-if="hasPermission('system:dict:remove')"
+            v-if="hasSuperAdminPermission('system:dict:remove')"
             :disabled="selectedCount === 0"
             plain
             type="danger"
@@ -205,7 +208,7 @@ async function onExport() {
 
       <template #actions="{ row }">
         <ElButton
-          v-if="hasPermission('system:dict:edit')"
+          v-if="hasSuperAdminPermission('system:dict:edit')"
           link
           size="small"
           type="primary"
@@ -214,7 +217,7 @@ async function onExport() {
           {{ $t('common.edit') }}
         </ElButton>
         <ElPopconfirm
-          v-if="hasPermission('system:dict:remove')"
+          v-if="hasSuperAdminPermission('system:dict:remove')"
           :cancel-button-text="$t('common.cancel')"
           :confirm-button-text="$t('system.dict.deleteData')"
           :title="$t('crud.confirmDelete', { name: row.dictLabel })"

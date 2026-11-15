@@ -15,7 +15,10 @@ import {
   removeDictType,
 } from '@tuoyu/shared/api/system/dict';
 import { toPageQuery } from '@tuoyu/shared/utils/page-query';
-import { hasPermission } from '@tuoyu/shared/utils/permission';
+import {
+  hasPermission,
+  hasSuperAdminPermission,
+} from '@tuoyu/shared/utils/permission';
 import { Button, message, Modal, Popconfirm, Tooltip } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
@@ -167,14 +170,14 @@ async function onRefreshCache() {
       <template #toolbar-actions>
         <div class="flex flex-wrap gap-2">
           <Button
-            v-if="hasPermission('system:dict:add')"
+            v-if="hasSuperAdminPermission('system:dict:add')"
             type="primary"
             @click="onCreate"
           >
             {{ $t('system.dict.createType') }}
           </Button>
           <Button
-            v-if="hasPermission('system:dict:remove')"
+            v-if="hasSuperAdminPermission('system:dict:remove')"
             :disabled="selectedCount === 0"
             danger
             @click="onBatchDelete"
@@ -185,7 +188,7 @@ async function onRefreshCache() {
             {{ $t('crud.export') }}
           </Button>
           <Tooltip
-            v-if="hasPermission('system:dict:remove')"
+            v-if="hasSuperAdminPermission('system:dict:remove')"
             :title="$t('system.dict.refreshCacheHelp')"
           >
             <Button :loading="refreshing" @click="onRefreshCache">
@@ -197,7 +200,7 @@ async function onRefreshCache() {
 
       <template #actions="{ row }">
         <Button
-          v-if="hasPermission('system:dict:edit')"
+          v-if="hasSuperAdminPermission('system:dict:edit')"
           size="small"
           type="link"
           @click="onEdit(row)"
@@ -205,7 +208,7 @@ async function onRefreshCache() {
           {{ $t('common.edit') }}
         </Button>
         <Popconfirm
-          v-if="hasPermission('system:dict:remove')"
+          v-if="hasSuperAdminPermission('system:dict:remove')"
           :ok-button-props="{ danger: true }"
           :ok-text="$t('system.dict.deleteType')"
           :title="$t('system.dict.confirmDeleteType', { name: row.dictName })"

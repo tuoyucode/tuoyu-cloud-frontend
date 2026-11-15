@@ -16,7 +16,10 @@ import {
 } from '@tuoyu/shared/api/system/client';
 import { DictType } from '@tuoyu/shared/api/system/dict';
 import { toPageQuery } from '@tuoyu/shared/utils/page-query';
-import { hasPermission } from '@tuoyu/shared/utils/permission';
+import {
+  hasPermission,
+  hasSuperAdminPermission,
+} from '@tuoyu/shared/utils/permission';
 import {
   ElButton,
   ElMessage,
@@ -158,14 +161,14 @@ async function onExport() {
       <template #toolbar-actions>
         <div class="flex gap-2">
           <ElButton
-            v-if="hasPermission('system:client:add')"
+            v-if="hasSuperAdminPermission('system:client:add')"
             type="primary"
             @click="onCreate"
           >
             {{ $t('system.client.create') }}
           </ElButton>
           <ElButton
-            v-if="hasPermission('system:client:remove')"
+            v-if="hasSuperAdminPermission('system:client:remove')"
             :disabled="selectedCount === 0"
             plain
             type="danger"
@@ -195,7 +198,7 @@ async function onExport() {
 
       <template #status="{ row }">
         <ElSwitch
-          :disabled="!hasPermission('system:client:edit')"
+          :disabled="!hasSuperAdminPermission('system:client:edit')"
           :loading="switching.has(row.id)"
           :model-value="row.status === STATUS_NORMAL"
           @change="(checked) => onStatusChange(row, checked as boolean)"
@@ -204,7 +207,7 @@ async function onExport() {
 
       <template #actions="{ row }">
         <ElButton
-          v-if="hasPermission('system:client:edit')"
+          v-if="hasSuperAdminPermission('system:client:edit')"
           link
           size="small"
           type="primary"
@@ -213,7 +216,7 @@ async function onExport() {
           {{ $t('common.edit') }}
         </ElButton>
         <ElPopconfirm
-          v-if="hasPermission('system:client:remove')"
+          v-if="hasSuperAdminPermission('system:client:remove')"
           :cancel-button-text="$t('common.cancel')"
           :confirm-button-text="$t('system.client.delete')"
           :title="$t('system.client.confirmDelete', { name: row.clientKey })"

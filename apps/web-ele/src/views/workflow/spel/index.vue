@@ -9,7 +9,7 @@ import { Page, useVbenDrawer } from '@vben/common-ui';
 
 import { listSpel, removeSpel } from '@tuoyu/shared/api/workflow/spel';
 import { toPageQuery } from '@tuoyu/shared/utils/page-query';
-import { hasPermission } from '@tuoyu/shared/utils/permission';
+import { hasSuperAdminPermission } from '@tuoyu/shared/utils/permission';
 import { ElButton, ElMessage, ElMessageBox, ElPopconfirm } from 'element-plus';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
@@ -114,14 +114,14 @@ async function onBatchDelete() {
       <template #toolbar-actions>
         <div class="flex gap-2">
           <ElButton
-            v-if="hasPermission('workflow:spel:add')"
+            v-if="hasSuperAdminPermission('workflow:spel:add')"
             type="primary"
             @click="onCreate"
           >
             {{ $t('workflow.spel.create') }}
           </ElButton>
           <ElButton
-            v-if="hasPermission('workflow:spel:remove')"
+            v-if="hasSuperAdminPermission('workflow:spel:remove')"
             :disabled="selectedCount === 0"
             plain
             type="danger"
@@ -138,7 +138,7 @@ async function onBatchDelete() {
 
       <template #actions="{ row }">
         <ElButton
-          v-if="hasPermission('workflow:spel:edit')"
+          v-if="hasSuperAdminPermission('workflow:spel:edit')"
           link
           size="small"
           type="primary"
@@ -147,7 +147,7 @@ async function onBatchDelete() {
           {{ $t('common.edit') }}
         </ElButton>
         <ElPopconfirm
-          v-if="hasPermission('workflow:spel:remove')"
+          v-if="hasSuperAdminPermission('workflow:spel:remove')"
           :cancel-button-text="$t('common.cancel')"
           :confirm-button-text="$t('workflow.spel.delete')"
           :title="
